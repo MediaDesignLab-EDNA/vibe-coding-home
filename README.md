@@ -4,10 +4,164 @@ L'École de design Nantes Atlantique · Media Design lab
 
 Ce dépôt est le point de départ du cours. Suivez les étapes **dans l'ordre**, en même temps que la classe. Cochez au fur et à mesure dans votre tête… ou sur papier.
 
+- [Séance 4 · Données, serveur et déploiement](#séance-4--données-serveur-et-déploiement)
 - [Séance 3 · Tickets et collaboration](#séance-3--tickets-et-collaboration)
 - [Séance 2 · Structurer et spécifier](#séance-2--structurer-et-spécifier)
 - [Séance 1 · Votre environnement et votre première page en ligne](#séance-1--votre-environnement-et-votre-première-page-en-ligne)
 - [En cas de problème](#en-cas-de-problème)
+
+---
+
+## Séance 4 · Données, serveur et déploiement
+
+> Où est rangé le texte de cette page ?
+
+Jusqu'ici, le site du festival tournait dans votre navigateur (Playground). Aujourd'hui, il est sur un serveur, à une vraie adresse : le même site pour tout le monde.
+
+| Votre groupe | Votre dépôt | Le site | L'administration |
+| --- | --- | --- | --- |
+| Groupe A | https://github.com/MediaDesignLab-EDNA/vibe-coding-groupe-a | https://bac-a-sable.mediadesignlab.fr/nuits-du-quai-a/ | https://bac-a-sable.mediadesignlab.fr/nuits-du-quai-a/wp-admin |
+| Groupe B | https://github.com/MediaDesignLab-EDNA/vibe-coding-groupe-b | https://bac-a-sable.mediadesignlab.fr/nuits-du-quai-b/ | https://bac-a-sable.mediadesignlab.fr/nuits-du-quai-b/wp-admin |
+
+Identifiant et mot de passe de l'administration : sur la carte de votre binôme (`binome-1` à `binome-8`).
+
+**Les mots de la séance**
+
+| Le mot | Ce que c'est |
+| --- | --- |
+| serveur | un ordinateur toujours allumé, qui envoie le site à qui le demande |
+| base de données | là où WordPress range le contenu : pages, annonces, comptes |
+| déploiement | copier la nouvelle version du code sur le serveur |
+| GitHub Actions | le robot de GitHub qui fait le déploiement après chaque fusion |
+| secret | un mot de passe rangé dans le dépôt, que le robot utilise sans que personne ne le lise |
+| clé SSH | une paire : la clé publique (le cadenas), que l'on donne ; la clé privée, qui ne quitte pas votre ordinateur |
+| cloner (clone) | copier un dépôt et tout son historique sur votre ordinateur |
+| push / pull | envoyer vos commits sur GitHub / récupérer ceux de GitHub |
+
+### 0 · Tout de suite : lancez l'installation de Git
+
+L'installation peut prendre 5 à 15 minutes : elle se fait pendant qu'on avance, on s'en sert en fin de séance.
+
+- [ ] **Mac** : Cmd + Espace, tapez `Terminal`, Entrée, puis tapez `git --version`. Une fenêtre propose d'installer les outils de développement : **Installer**. Si la réponse est `git version 2.…`, Git est déjà installé.
+- [ ] **PC** : https://git-scm.com/download/win, installez avec les options proposées.
+- [ ] **Mac et PC** : installez VS Code, https://code.visualstudio.com
+
+### 1 · Le site a une adresse
+
+- [ ] Ouvrez le site de votre groupe (tableau ci-dessus), sur l'ordinateur et sur votre téléphone. Gardez l'onglet ouvert.
+- [ ] Descendez tout en bas de la page : notez les sept caractères après « Version ». C'est le début du numéro du dernier commit mis en ligne. Ils changeront après votre fusion.
+
+### 2 · Où est rangé le texte de cette page ?
+
+- [ ] Sur le site, page **Infos pratiques** : « Navette gratuite depuis la gare, toutes les 20 minutes à partir de 18 h. » Prédisez : où est-elle rangée ?
+- [ ] Cherchez-la dans le dépôt du groupe : sur github.com, touche `/`, tapez `navette`. Aucun résultat : la phrase n'est pas dans le dépôt.
+- [ ] **Connectez-vous à l'administration** : ajoutez `/wp-admin` à l'adresse du site (tableau ci-dessus), identifiant et mot de passe sur la carte de votre binôme. Vous êtes **Éditeur** : vous changez le contenu, pas l'apparence.
+- [ ] Menu **Pages** : la phrase est là, avec son auteur et sa date. N'ouvrez pas Infos pratiques : une page ouverte est verrouillée pour les autres binômes.
+- [ ] **Articles › Ajouter un article** : un titre et deux phrases sur un artiste du festival, puis **Publier** (en haut à droite). Une annonce par binôme : ne modifiez que la vôtre.
+- [ ] Rechargez l'accueil sur votre téléphone : votre annonce est en ligne. Ni commit, ni pull request, ni déploiement : elle est rangée dans la **base de données** du site, avec son auteur et sa date.
+
+### 3 · Contenu ou code ?
+
+- [ ] Les douze messages du client (projetés, lettres A à L) : rangez les lettres en trois colonnes, dans votre journal.
+  - **Administration** : le contenu (un texte, un horaire, une annonce).
+  - **Dépôt** : l'apparence, c'est-à-dire le thème, donc un ticket.
+  - **Ni l'un ni l'autre** : le serveur, une extension, un développeur back-end.
+- [ ] On corrige ensemble. Puis chaque binôme reçoit une demande qui touche le dépôt (projetée) : c'est la vôtre pour la suite. Les demandes de contenu, l'enseignant les règle en direct dans l'administration.
+
+### 4 · De la fusion au site en ligne
+
+Les gestes de la séance 3, plus un septième : la mise en ligne.
+
+1. [ ] **Ticket** : Issues › New issue › **Proposer une amélioration**. Jalon (Milestone) : « Retours du client · séance 4 ».
+2. [ ] **Branche** : le numéro du ticket et deux mots, sans espace, accent ni guillemets (par exemple `12-boutons-lampion`).
+3. [ ] **Modification** : prédisez le fichier (tout est dans `theme/festival-child/`), puis demandez à Copilot, comme en séance 3.
+4. [ ] **Pull request** : `Closes #12`, avec votre numéro de ticket.
+5. [ ] **Revue** : le binôme suivant relit votre pull request (le binôme 1 relit celle du binôme 8) : **Preview**, puis **Approve**.
+6. [ ] **Fusion** : tout en bas de l'onglet **Conversation**, **Merge pull request**, puis **Confirm merge**.
+7. [ ] **Mise en ligne** : onglet **Actions** du dépôt, ligne « Déployer le thème ». Comptez environ une minute. Plusieurs fusions rapprochées font la queue (« Waiting ») : chacune attend la précédente.
+
+- [ ] **Vérifiez** : le numéro du commit de fusion (dans l'historique de `main`) commence par les mêmes sept caractères que la version en bas du site. Votre modification se voit, sur téléphone et sur ordinateur.
+- [ ] **Croix rouge dans Actions ?** Le site garde la version d'avant : rien n'est cassé en ligne. Cliquez sur l'étape en rouge, lisez son message, prévenez l'enseignant.
+
+### 5 · Les clés du serveur
+
+Le robot de GitHub entre sur le serveur avec un mot de passe rangé dans un **secret** du dépôt. Vous, vous allez parler à GitHub depuis votre ordinateur avec une **clé SSH**.
+
+- [ ] Ouvrez un terminal : **Terminal** sur Mac, **PowerShell** sur PC.
+- [ ] **Créez votre paire de clés** (remplacez `votre-pseudo-github` par le vôtre) :
+
+  ```
+  ssh-keygen -t ed25519 -C "votre-pseudo-github"
+  ```
+
+  Entrée pour l'emplacement proposé, puis une phrase de passe, deux fois : rien ne s'affiche quand vous tapez, c'est normal. Retenez-la. « Overwrite (y/n)? » : tapez `n`, vous avez déjà une clé, gardez-la.
+- [ ] **Affichez votre clé publique**, puis copiez toute la ligne, de `ssh-ed25519` jusqu'à votre pseudo :
+
+  ```
+  cat ~/.ssh/id_ed25519.pub
+  ```
+
+  Jamais le fichier sans `.pub` : c'est la clé privée, elle reste sur votre ordinateur.
+- [ ] **Donnez-la à GitHub** : photo de profil › **Settings** › **SSH and GPG keys** › **New SSH key**. Title : `Mon ordinateur`, Key type : Authentication Key, Key : collez la ligne, puis **Add SSH key**.
+- [ ] **Testez la connexion** :
+
+  ```
+  ssh -T git@github.com
+  ```
+
+  L'empreinte affichée doit finir par `…UvCOqU` (c'est bien GitHub) : tapez `yes`, puis votre phrase de passe. Réponse attendue : « Hi votre-pseudo! You've successfully authenticated… ».
+- [ ] Votre clé publique est… publique : ouvrez `https://github.com/votre-pseudo.keys`. La clé publique se montre ; la clé privée, jamais.
+
+**Travailler sur votre ordinateur, avec votre journal**
+
+- [ ] **Clonez votre journal** : sur GitHub, ouvrez votre `journal-vibe-coding`, bouton **Code**, onglet **SSH**, copiez l'adresse. Dans le terminal :
+
+  ```
+  cd Documents
+  git clone git@github.com:votre-pseudo/journal-vibe-coding.git
+  ```
+
+- [ ] **Ouvrez-le dans VS Code** : File › Open Folder › Documents › `journal-vibe-coding`.
+- [ ] **Présentez-vous à Git**, une seule fois par ordinateur : dans VS Code, Terminal › New Terminal, puis :
+
+  ```
+  git config --global user.name "Prénom Nom"
+  git config --global user.email "adresse-de-votre-compte-github"
+  ```
+
+- [ ] **Créez `seance-4.md`** dans VS Code, écrivez `# Séance 4`, enregistrez (Cmd ou Ctrl + S), puis **envoyez-le** :
+
+  ```
+  git add seance-4.md
+  git commit -m "Commence le journal de la séance 4"
+  git push
+  ```
+
+  Commit : enregistré sur votre ordinateur. Push : envoyé sur GitHub, avec votre clé. Rechargez votre journal sur GitHub : le fichier est là.
+- [ ] **Dans l'autre sens** : modifiez une ligne du README de votre journal sur github.com (**Commit changes**), puis dans le terminal :
+
+  ```
+  git pull
+  ```
+
+  La ligne arrive sur votre ordinateur. Pull avant de travailler, push après : c'est la boucle de la séance 5.
+
+### 6 · Avant de partir
+
+- [ ] Dans VS Code, complétez `seance-4.md` :
+
+  ```markdown
+  # Séance 4 · Données, serveur et déploiement
+
+  1. Où est rangé le texte de la page Programme ? Et celui du pied de page ?
+  2. Une demande réglée dans l'administration, une dans le dépôt : qu'est-ce qui change ?
+  3. La version en bas du site après votre fusion, et ce qu'elle désigne :
+  4. Avec quoi le robot de GitHub entre-t-il sur le serveur, et où est-ce rangé ?
+  5. Votre clé SSH : laquelle avez-vous donnée à GitHub, laquelle gardez-vous ?
+  ```
+
+- [ ] Ajoutez `- [Séance 4](seance-4.md)` au sommaire du README, puis `git add .`, `git commit -m "Ajoute mes notes de la séance 4"`, `git push`.
+- [ ] **Pour la séance 5** : vous travaillerez sur votre ordinateur, avec Copilot dans VS Code. Vérifiez que votre offre GitHub Education est validée (https://education.github.com) : elle donne Copilot Student, plus généreux que Copilot Free.
 
 ---
 
@@ -469,3 +623,13 @@ On ne parle pas ici de tests unitaires (du code qui vérifie du code, le travail
 | Je ne peux pas approuver | On n'approuve pas sa propre pull request : c'est l'auteur du ticket qui approuve. |
 | Le ticket ne s'est pas fermé à la fusion | Vérifiez que la pull request dit `Closes #numéro` (le mot anglais). Sinon, fermez le ticket à la main. |
 | « This branch has conflicts » | Appelez l'enseignant. |
+| Je ne peux pas me connecter à l'administration du site | Vérifiez l'adresse (elle finit par `/wp-admin`) et la carte de votre binôme. Toujours bloqué ? Appelez l'enseignant. |
+| « … est en train de modifier cette page » | Un autre binôme a ouvert la page : ne prenez pas la main, fermez-la. |
+| La version en bas du site ne change pas | Attendez la coche verte dans l'onglet Actions, puis rechargez (Cmd ou Ctrl + Maj + R). |
+| Croix rouge dans l'onglet Actions | Le site garde la version d'avant. Cliquez sur l'étape en rouge, lisez le message, prévenez l'enseignant. |
+| `git` n'est pas reconnu, ou l'installation n'est pas finie | Écrivez `seance-4.md` sur github.com (Add file › Create new file), comme en séance 3. Vous clonerez en séance 5. |
+| « Permission denied (publickey) » | La clé donnée à GitHub n'est pas la bonne : réaffichez la clé avec `.pub` et redonnez-la. |
+| « Key is invalid », dans GitHub | Vous avez collé la clé privée, ou une ligne coupée : recopiez toute la ligne `ssh-ed25519…`. |
+| « ssh-keygen n'est pas reconnu » (PC) | Ouvrez un codespace depuis votre dépôt personnel : les mêmes commandes y marchent. |
+| Le test SSH ou le clone reste bloqué, sans réponse | Le réseau bloque le port 22. Test : `ssh -T -p 443 git@ssh.github.com`. Pour le journal, écrivez `seance-4.md` sur github.com. |
+| « Please tell me who you are » au moment du commit | Faites les deux lignes `git config` (point 5), puis recommencez le commit. |
