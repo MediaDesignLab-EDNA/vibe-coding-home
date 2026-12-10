@@ -4,11 +4,110 @@ L'École de design Nantes Atlantique · Media Design lab
 
 Ce dépôt est le point de départ du cours. Suivez les étapes **dans l'ordre**, en même temps que la classe. Cochez au fur et à mesure dans votre tête… ou sur papier.
 
+- [Séance 5 · Examen individuel](#séance-5--examen-individuel)
 - [Séance 4 · Données, serveur et déploiement](#séance-4--données-serveur-et-déploiement)
 - [Séance 3 · Tickets et collaboration](#séance-3--tickets-et-collaboration)
 - [Séance 2 · Structurer et spécifier](#séance-2--structurer-et-spécifier)
 - [Séance 1 · Votre environnement et votre première page en ligne](#séance-1--votre-environnement-et-votre-première-page-en-ligne)
 - [En cas de problème](#en-cas-de-problème)
+
+---
+
+## Séance 5 · Examen individuel
+
+> Pouvez-vous mener un projet de A à Z avec GitHub et Copilot ?
+
+**1 h 30, seul ou seule, tout sur github.com.** Copilot est autorisé (c'est même demandé), comme toute la documentation du cours et d'internet. On ne communique pas avec les autres. Suivez les parties **dans l'ordre** : chacune prépare la suivante.
+
+**Le projet** : La Rustine, un atelier vélo associatif (fictif), a un site illisible. Vous refaites sa page d'accueil pour Inès, une étudiante qui la consulte sur son téléphone, en passant par toutes les étapes du travail d'un designer dans une équipe web : un dépôt, des commits, une relecture, un ticket, une branche, Copilot, une pull request, une fusion, un site en ligne.
+
+| Partie | Ce que vous faites | Durée conseillée | Points |
+| --- | --- | --- | --- |
+| 1 | Votre dépôt et son adresse en ligne | 10 min | 2 |
+| 2 | Votre charte, à la main | 15 min | 1,5 |
+| 3 | Relire et corriger la proposition du stagiaire | 20 min | 4 |
+| 4 | Le ticket | 10 min | 1 |
+| 5 | La refonte avec Copilot, jusqu'à la fusion | 30 min | 2 |
+| 6 | Vérifier en ligne et rendre | 5 min | 1,5 |
+| | **La conception** : réponse au brief, hiérarchie, charte, regard critique (noté par l'enseignant) | | **8** |
+
+Les 12 points de process sont relevés automatiquement dans votre dépôt : **une étape qui n'est pas dans GitHub n'existe pas**.
+
+### 1 · Votre dépôt et son adresse en ligne
+
+- [ ] Ouvrez le modèle : https://github.com/MediaDesignLab-EDNA/examen-vibe-coding
+- [ ] **Use this template › Create a new repository** : **Owner** votre compte (pas l'organisation), nom `examen-vibe-coding`, **Public**, puis **Create repository**.
+- [ ] **Settings › Pages** : **Deploy from a branch**, **main**, **/ (root)**, **Save**. Votre site sera à l'adresse `https://votre-pseudo.github.io/examen-vibe-coding/` (une à deux minutes après chaque modification de `main`).
+- [ ] **Premier commit, à la main** : ouvrez `README.md`, crayon, remplacez les deux lignes entre crochets (votre nom et l'adresse de votre site). **Commit changes…**, message `Complète le README`, dans `main`.
+- [ ] Une minute après, un robot dépose la proposition du stagiaire de l'association : le menu des branches (`main`, au-dessus des fichiers) doit afficher `stagiaire-infos-pratiques`.
+
+  > Pas de branche au bout de deux minutes ? **Actions › Proposition du stagiaire › Run workflow › Run workflow**. Si l'onglet Actions demande d'activer les workflows, acceptez.
+
+### 2 · Votre charte, à la main
+
+C'est votre travail de designer : **sans Copilot**.
+
+- [ ] Lisez `BRIEF.md` (la demande du client et Inès, la personne visée) et parcourez `contenu.md` (tous les textes du client).
+- [ ] Ouvrez votre site sur votre téléphone, en vous mettant à la place d'Inès : qu'est-ce qui la bloque ?
+- [ ] Ouvrez `DESIGN.md`, crayon, et remplacez **chaque** « À compléter ». Vérifiez le contraste de vos couleurs : https://webaim.org/resources/contrastchecker/ (au moins 4,5:1).
+- [ ] **Commit changes…**, message `Définit la charte pour Inès`, dans `main`.
+
+### 3 · Relire et corriger la proposition du stagiaire
+
+Léo, stagiaire de l'association, a préparé une page « Infos pratiques ». Avant qu'elle entre dans le site, vous la relisez : **elle contient trois erreurs**.
+
+- [ ] **Pull requests › New pull request** : `base: main` ← `compare: stagiaire-infos-pratiques`, **Create pull request**. Titre : `Ajoute la page Infos pratiques` (laissez `Closes #` vide : aucun ticket n'est concerné).
+- [ ] Onglet **Files changed** : lisez la page en la comparant à `contenu.md` et aux règles d'`AGENTS.md`. Cherchez ce qui est faux, ce qui est oublié, ce qui est illisible.
+- [ ] Pour chaque erreur : survolez la ligne, **+** bleu, « J'ai vu : … J'attendais : … », **Start a review** (puis **Add review comment**).
+- [ ] **Review changes › Comment** (on ne peut pas approuver sa propre pull request), **Submit review**.
+- [ ] **Corrigez dans la branche du stagiaire** : menu des branches › `stagiaire-infos-pratiques`, ouvrez `infos-pratiques.html`, crayon, corrigez les trois erreurs (avec Copilot si vous voulez). Vérifiez que le menu affiche `stagiaire-infos-pratiques`, puis **Commit changes…**, message `Corrige la page Infos pratiques`.
+- [ ] Dans la pull request, votre commit apparaît sous celui de Léo. Tout en bas de **Conversation** : **Merge pull request › Confirm merge**.
+
+### 4 · Le ticket
+
+- [ ] **Issues › New issue › Demande d'évolution** :
+  - titre « où + quoi », par exemple `Accueil : Inès ne trouve pas les horaires sur son téléphone` ;
+  - **Le problème aujourd'hui** : ce qui gêne Inès, en deux phrases ;
+  - **Ce qui devrait se passer** : **trois critères** « quand… → je vois… », vérifiables par quelqu'un d'autre, par oui ou par non.
+- [ ] **Create**, et retenez son numéro (par exemple `#2`).
+
+### 5 · La refonte avec Copilot, jusqu'à la fusion
+
+- [ ] **Créez votre branche** : menu des branches › tapez `refonte-accueil` › **Create branch refonte-accueil from main**. Le menu doit afficher `refonte-accueil`.
+- [ ] Ouvrez `index.html` (dans votre branche), puis l'icône **Copilot** en haut à droite. Par exemple :
+
+  ```
+  Réécris entièrement ce fichier index.html pour répondre à ce ticket :
+  [collez le titre et les critères du ticket]
+  Suis les fichiers BRIEF.md, DESIGN.md et AGENTS.md de ce dépôt.
+  Tous les textes viennent de contenu.md : n'invente rien.
+  Ajoute un lien vers infos-pratiques.html.
+  Donne-moi le fichier complet, puis le fichier css/style.css complet qui va avec.
+  ```
+
+- [ ] **Gardez une trace de chaque demande** (bloc-notes) : vous les recopierez dans la pull request.
+- [ ] Copiez le nouveau `index.html` : crayon, tout sélectionner (Cmd/Ctrl + A), coller. **Commit changes…** dans `refonte-accueil`, message `Refait la page d'accueil pour Inès`.
+- [ ] Même chose pour `css/style.css` (ouvrez-le dans la branche `refonte-accueil`).
+- [ ] Le bandeau jaune **Compare & pull request** (ou **Pull requests › New pull request**, `compare: refonte-accueil`). Remplissez le modèle :
+  - **Ticket traité** : `Closes #2` (avec votre numéro, et le mot anglais : c'est lui qui fermera le ticket) ;
+  - **Ce qui change** : les fichiers et deux phrases que vous savez redire ;
+  - **Mes demandes à Copilot** : collez-les toutes ;
+  - **Comment tester** : les critères du ticket ;
+  - **Vérifications faites** : seulement celles que vous avez vraiment faites.
+- [ ] **Create pull request**, relisez **Files changed** (pas de `contenu.md` ni de `.github/` modifié ?), puis **Merge pull request › Confirm merge**. Le ticket se ferme tout seul.
+
+### 6 · Vérifier en ligne et rendre
+
+- [ ] Deux minutes après la fusion, ouvrez votre site sur votre téléphone : vos trois critères sont-ils remplis ? Le lien « Infos pratiques » fonctionne ? S'il reste du temps et qu'un critère échoue : nouvelle branche, nouvelle demande à Copilot, nouvelle pull request.
+- [ ] **Rendez** : https://github.com/MediaDesignLab-EDNA/vibe-coding-inscriptions › **Issues › New issue › Je rends mon examen**, collez l'adresse de votre dépôt, **Create**. Ensuite, ne modifiez plus rien : les commits postérieurs sont signalés.
+
+### Les pièges déjà rencontrés
+
+- Le menu des branches décide où va votre commit : regardez-le **avant** chaque **Commit changes**.
+- `Closes #2`, pas « Ferme #2 » ni `Closes #` sans numéro.
+- Sur sa propre pull request : **Comment**, pas **Approve**.
+- **Merge pull request** est tout en bas de l'onglet **Conversation**.
+- Le site ne change pas ? Attendez deux minutes, rechargez (en navigation privée sur téléphone).
 
 ---
 
