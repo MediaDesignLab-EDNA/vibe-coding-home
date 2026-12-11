@@ -19,6 +19,10 @@ Ce dépôt est le point de départ du cours. Suivez les étapes **dans l'ordre**
 
 **1 h 30, seul ou seule, tout sur github.com.** Copilot est autorisé (c'est même demandé), comme toute la documentation du cours et d'internet. On ne communique pas avec les autres. Suivez les parties **dans l'ordre** : chacune prépare la suivante.
 
+> ⚠️ **Deux dépôts, ne les confondez pas.** Il y a le dépôt du lab (le modèle, adresse en `github.com/MediaDesignLab-EDNA/…`) et **votre** dépôt (`github.com/votre-pseudo/examen-vibe-coding`). **Tout votre travail se fait dans le vôtre.** Avant chaque geste (commit, branche, ticket, pull request, fusion), regardez l'adresse en haut du navigateur : le nom avant la barre doit être **votre pseudo**, jamais `MediaDesignLab-EDNA`. Sur une pull request, regardez aussi `base repository` : c'est **votre** dépôt. Vous n'avez pas à modifier le dépôt du lab : si vous y avez écrit quelque chose, prévenez l'enseignant.
+>
+> Vous avez fait un « Fork » au lieu de « Use this template » ? Ce n'est pas grave, mais surveillez-vous : sur un fork, GitHub propose par défaut d'ouvrir vos pull requests vers le dépôt du lab. Changez **base repository** pour votre dépôt avant de cliquer sur **Create pull request**.
+
 **Le projet** : La Rustine, un atelier vélo associatif (fictif), a un site illisible. Vous refaites sa page d'accueil pour Inès, une étudiante qui la consulte sur son téléphone, en passant par toutes les étapes du travail d'un designer dans une équipe web : un dépôt, des commits, une relecture, un ticket, une branche, Copilot, une pull request, une fusion, un site en ligne.
 
 | Partie | Ce que vous faites | Durée conseillée | Points |
@@ -103,6 +107,7 @@ Léo, stagiaire de l'association, a préparé une page « Infos pratiques ». Av
 
 ### Les pièges déjà rencontrés
 
+- **L'adresse du navigateur** : `votre-pseudo/examen-vibe-coding`, jamais `MediaDesignLab-EDNA/examen-vibe-coding`.
 - Le menu des branches décide où va votre commit : regardez-le **avant** chaque **Commit changes**.
 - `Closes #2`, pas « Ferme #2 » ni `Closes #` sans numéro.
 - Sur sa propre pull request : **Comment**, pas **Approve**.
